@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container small">
+    <h1>Personalized Leave RAG</h1>
+    <p class="muted">Login with your Employee ID from Excel.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="card">
+        {% csrf_token %}
+        <label>Employee ID</label>
+        <input type="text" name="employee_id" placeholder="Example: E101" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+</body>
+</html>
