@@ -263,21 +263,25 @@ Employee ID: E101
 
 # Screenshots
 
-Add screenshots of:
-
 * Login Page
+  <img width="1907" height="957" alt="image" src="https://github.com/user-attachments/assets/cd2d3ddc-728d-4df7-af0a-01171cd45a9c" />
+
 * Chat Interface
+  <img width="1912" height="922" alt="image" src="https://github.com/user-attachments/assets/fe7b598d-5e58-40e1-8855-69a772a3be33" />
+
 * Personalized Leave Answers
+  <img width="1915" height="961" alt="image" src="https://github.com/user-attachments/assets/ea9d6a4d-a962-4472-bde2-d7bf2c3d4292" />
+
 * Sidebar Open/Close
+  <img width="778" height="915" alt="image" src="https://github.com/user-attachments/assets/dcea7028-5e5b-47f7-91b6-20857cce2577" />
+  <img width="1914" height="963" alt="image" src="https://github.com/user-attachments/assets/2b09401c-24f6-4710-869b-b6c4f514f534" />
+
 
 ---
 
 # Future Improvements
 
-* Admin Dashboard
 * Leave Balance Tracking
-* Multi-PDF Support
-* Real Authentication
 * Speech-to-Text Query
 * Dark Mode
 
