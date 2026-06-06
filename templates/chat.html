@@ -4,101 +4,211 @@
 <html>
 <head>
     <title>Personalized Leave RAG</title>
-    <link rel="stylesheet" href="{% static 'css/chat.css' %}">
+
+    <link rel="stylesheet"
+          href="{% static 'css/chat.css' %}">
 </head>
 
 <body>
 
 <div class="app">
 
-    <button class="toggle-btn" id="toggleSidebar">☰</button>
+    <button
+        class="toggle-btn"
+        id="toggleSidebar"
+    >
+        ☰
+    </button>
 
-    <aside class="sidebar" id="sidebar">
-        <h2 class="logo-title">Leave AI</h2>
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <h2 class="logo-title">
+            Leave AI
+        </h2>
 
         <div class="user-card">
-            <h3>{{ employee.name }}</h3>
-            <p>ID: {{ employee.employee_id }}</p>
-            <p>Grade: {{ employee.grade }}</p>
-            <p>Leave Taken: {{ employee.leave_taken }}</p>
+            <h3>
+                {{ employee.name }}
+            </h3>
+
+            <p>
+                ID:
+                {{ employee.employee_id }}
+            </p>
+
+            <p>
+                Grade:
+                {{ employee.grade }}
+            </p>
+
+            <p>
+                Leave Taken:
+                {{ employee.leave_taken }}
+            </p>
         </div>
 
-        <a href="{% url 'logout' %}" class="logout">Logout</a>
+        <a
+            href="{% url 'logout' %}"
+            class="logout"
+        >
+            Logout
+        </a>
+
     </aside>
 
     <main class="chat-area">
 
         <header class="chat-header">
-            <h2>Personalized Leave Policy Assistant</h2>
-            <p>Ask questions about PL, CL, SL, LWOP and remaining leave.</p>
+            <h2>
+                Personalized Leave Policy Assistant
+            </h2>
+
+            <p>
+                Ask questions about
+                PL, CL, SL, LWOP
+                and remaining leave.
+            </p>
         </header>
 
-        <section class="messages" id="messages">
+        <section
+            class="messages"
+            id="messages"
+        >
 
             {% if chat_history %}
+
                 {% for chat in chat_history %}
 
                     <div class="message user-message">
                         <div class="bubble">
-                            <strong>You</strong>
-                            <p>{{ chat.question }}</p>
+                            <strong>
+                                You
+                            </strong>
+
+                            <p>
+                                {{ chat.question }}
+                            </p>
                         </div>
                     </div>
 
                     <div class="message bot-message">
                         <div class="bubble">
-                            <strong>Assistant</strong>
-                            <div>{{ chat.answer|safe }}</div>
+                            <strong>
+                                Assistant
+                            </strong>
+
+                            <div>
+                                {{ chat.answer|safe }}
+                            </div>
                         </div>
                     </div>
 
                 {% endfor %}
+
             {% else %}
 
                 <div class="welcome-box">
-                    <h3>Welcome, {{ employee.name }} 👋</h3>
-                    <p>Ask your first leave policy question.</p>
+
+                    <h3>
+                        Welcome,
+                        {{ employee.name }}
+                        👋
+                    </h3>
+
+                    <p>
+                        Ask your first
+                        leave policy
+                        question.
+                    </p>
 
                     <div class="suggestions">
-                        <button type="button" class="suggestion-btn">
+
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                        >
                             How many leaves do I have left?
                         </button>
 
-                        <button type="button" class="suggestion-btn">
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                        >
                             Can I take sick leave for 3 days?
                         </button>
 
-                        <button type="button" class="suggestion-btn">
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                        >
                             What is privilege leave?
                         </button>
 
-                        <button type="button" class="suggestion-btn">
+                        <button
+                            type="button"
+                            class="suggestion-btn"
+                        >
                             What is leave without pay?
                         </button>
+
                     </div>
+
                 </div>
 
             {% endif %}
 
-            <div id="pending-message" class="pending-message">
+            <!-- Pending Message + Loader -->
+
+            <div
+                id="pending-message"
+                class="pending-message"
+            >
+
                 <div class="message user-message">
                     <div class="bubble">
-                        <strong>You</strong>
-                        <p id="pending-question"></p>
+
+                        <strong>
+                            You
+                        </strong>
+
+                        <p
+                            id="pending-question"
+                        ></p>
+
                     </div>
                 </div>
 
                 <div class="message bot-message">
-                    <div class="bubble loader-answer">
-                        <strong>Assistant</strong>
-                        <div class="round-loader"></div>
+
+                    <div
+                        class="bubble loader-answer"
+                    >
+
+                        <strong>
+                            Assistant
+                        </strong>
+
+                        <div
+                            class="round-loader"
+                        ></div>
+
                     </div>
+
                 </div>
+
             </div>
 
         </section>
 
-        <form method="POST" class="chat-input" id="chat-form">
+        <form
+            method="POST"
+            class="chat-input"
+            id="chat-form"
+        >
+
             {% csrf_token %}
 
             <textarea
@@ -109,96 +219,21 @@
                 required
             ></textarea>
 
-            <button type="submit" id="send-btn">Ask</button>
+            <button
+                type="submit"
+                id="send-btn"
+            >
+                Ask
+            </button>
+
         </form>
 
     </main>
 
 </div>
 
-<script>
-    const toggleBtn = document.getElementById("toggleSidebar");
-    const sidebar = document.getElementById("sidebar");
-    const app = document.querySelector(".app");
-
-    const textarea = document.getElementById("question-box");
-    const form = document.getElementById("chat-form");
-    const sendBtn = document.getElementById("send-btn");
-
-    const pendingMessage = document.getElementById("pending-message");
-    const pendingQuestion = document.getElementById("pending-question");
-    const messages = document.getElementById("messages");
-
-    toggleBtn.addEventListener("click", () => {
-        sidebar.classList.toggle("closed");
-        app.classList.toggle("sidebar-closed");
-    });
-
-    function scrollToBottom() {
-        messages.scrollTo({
-            top: messages.scrollHeight,
-            behavior: "smooth"
-        });
-    }
-
-    function showPendingMessage() {
-        const question = textarea.value.trim();
-
-        if (question === "") {
-            return false;
-        }
-
-        pendingQuestion.innerText = question;
-        pendingMessage.style.display = "block";
-
-        sendBtn.disabled = true;
-        sendBtn.innerText = "...";
-
-        setTimeout(scrollToBottom, 100);
-
-        return true;
-    }
-
-    textarea.addEventListener("keydown", function(event) {
-        if (event.key === "Enter" && !event.shiftKey) {
-            event.preventDefault();
-
-            if (showPendingMessage()) {
-                form.submit();
-            }
-        }
-    });
-
-    form.addEventListener("submit", function(event) {
-        if (!showPendingMessage()) {
-            event.preventDefault();
-        }
-    });
-
-    textarea.addEventListener("input", function () {
-        this.style.height = "52px";
-        this.style.height = this.scrollHeight + "px";
-    });
-
-    const suggestionButtons = document.querySelectorAll(".suggestion-btn");
-
-    suggestionButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            textarea.value = button.innerText.trim();
-
-            textarea.dispatchEvent(new Event("input"));
-
-            if (showPendingMessage()) {
-                form.submit();
-            }
-        });
-    });
-
-    window.onload = function () {
-        pendingMessage.style.display = "none";
-        scrollToBottom();
-    };
-</script>
+<!-- External JavaScript File -->
+<script src="{% static 'js/chat.js' %}"></script>
 
 </body>
 </html>
