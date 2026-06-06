@@ -112,7 +112,7 @@ personalized_leave_rag/
 ## 1. Clone Repository
 
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/Suryanandankumar2003/personalized-leave-policy-rag-assistant.git
 cd personalized_leave_rag
 ```
 
