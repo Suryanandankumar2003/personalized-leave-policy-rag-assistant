@@ -1,39 +1,67 @@
-# Personalized Leave RAG
+# Personalized Leave Policy RAG Assistant
 
 A Personalized Leave Policy Assistant built using **Django + RAG (Retrieval-Augmented Generation)**.
 
 The system provides personalized leave-related answers based on:
 
 * Employee ID
-* Grade
+* Employee Grade
 * Leave Taken
 * Company Leave Policy PDF
 
-The project uses **Mistral AI** for answer generation and **HuggingFace Embeddings + FAISS** for semantic search.
+The project uses **Mistral AI** for intelligent answer generation and **HuggingFace Embeddings + FAISS** for semantic search.
 
 ---
 
 # Features
 
-✅ Employee login using Employee ID
+### Authentication & Personalization
 
-✅ Employee data imported from Excel
+✅ Employee Login using Employee ID
 
-✅ Personalized answers based on employee profile
+✅ Personalized answers based on:
 
-✅ Leave Policy PDF question answering
+* Employee Grade
+* Leave Taken
+* Employee ID
 
-✅ Chat history support
+✅ Employee details shown in sidebar
 
-✅ Suggested clickable questions
+---
 
-✅ Sidebar open/close functionality
+### RAG Features
 
-✅ Loader animation while generating answer
+✅ PDF-based Leave Policy Question Answering
 
-✅ ChatGPT-like UI
+✅ Mistral AI for response generation
+
+✅ HuggingFace Embeddings for semantic retrieval
+
+✅ FAISS Vector Database
 
 ✅ Modular RAG architecture
+
+---
+
+### UI Features
+
+✅ ChatGPT-like interface
+
+✅ Sidebar Open/Close Button
+
+✅ Full-screen chat mode
+
+✅ Chat History
+
+✅ Clickable Suggested Questions
+
+✅ Enter key to send message
+
+✅ Animated Loader while answer generates
+
+✅ Auto-scroll to latest response
+
+✅ Separate HTML, CSS, and JavaScript files
 
 ---
 
@@ -44,12 +72,12 @@ The project uses **Mistral AI** for answer generation and **HuggingFace Embeddin
 * Django 5
 * Python 3.11
 
-### RAG Components
+### RAG Stack
 
 * LangChain
 * Mistral AI
 * HuggingFace Embeddings
-* FAISS Vector Database
+* FAISS
 * PyPDF
 
 ### Data Handling
@@ -74,13 +102,16 @@ personalized_leave_rag/
 │   ├── management/
 │   │   └── commands/
 │   │       └── import_employees.py
+│   │
 │   ├── models.py
 │   ├── views.py
-│   └── urls.py
+│   ├── urls.py
+│   └── admin.py
 │
 ├── rag/
 │   ├── loader.py
 │   ├── splitter.py
+│   ├── embedding.py
 │   ├── vectorstore.py
 │   ├── prompt.py
 │   ├── qa_chain.py
@@ -91,9 +122,12 @@ personalized_leave_rag/
 │   └── chat.html
 │
 ├── static/
-│   └── css/
-│       ├── style.css
-│       └── chat.css
+│   ├── css/
+│   │   ├── style.css
+│   │   └── chat.css
+│   │
+│   └── js/
+│       └── chat.js
 │
 ├── data/
 │   ├── leave.pdf
@@ -102,6 +136,7 @@ personalized_leave_rag/
 ├── requirements.txt
 ├── .env
 ├── .gitignore
+├── runtime.txt
 └── manage.py
 ```
 
@@ -112,8 +147,9 @@ personalized_leave_rag/
 ## 1. Clone Repository
 
 ```powershell
-git clone https://github.com/Suryanandankumar2003/personalized-leave-policy-rag-assistant.git
-cd personalized_leave_rag
+git clone https://github.com/your-username/personalized-leave-policy-rag-assistant.git
+
+cd personalized-leave-policy-rag-assistant
 ```
 
 ---
@@ -122,6 +158,7 @@ cd personalized_leave_rag
 
 ```powershell
 python -m venv .venv
+
 .\.venv\Scripts\activate
 ```
 
@@ -137,7 +174,7 @@ pip install -r requirements.txt
 
 ## 4. Setup Environment Variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in project root.
 
 Add:
 
@@ -155,12 +192,13 @@ Run migrations:
 
 ```powershell
 python manage.py makemigrations
+
 python manage.py migrate
 ```
 
 ---
 
-## 6. Import Employee Data from Excel
+## 6. Add Employee Excel File
 
 Place employee Excel file inside:
 
@@ -168,7 +206,7 @@ Place employee Excel file inside:
 data/employees.xlsx
 ```
 
-Then run:
+Then import employees:
 
 ```powershell
 python manage.py import_employees --file data/employees.xlsx
@@ -202,7 +240,7 @@ http://127.0.0.1:8000/
 
 # Login
 
-Login using **Employee ID** available in the Excel file.
+Login using Employee ID available in Excel.
 
 Example:
 
@@ -218,21 +256,36 @@ Employee ID: E101
 * Can I take sick leave for 3 days?
 * What is Privilege Leave?
 * Under what circumstances can LWOP be granted?
-* Explain emergency leave process.
+* Explain emergency leave procedure.
+* Can I apply for 5 days of PL next month?
+
+---
+
+# Screenshots
+
+Add screenshots of:
+
+* Login Page
+* Chat Interface
+* Personalized Leave Answers
+* Sidebar Open/Close
 
 ---
 
 # Future Improvements
 
 * Admin Dashboard
-* Employee Leave Balance Tracking
-* Real Database Integration
+* Leave Balance Tracking
 * Multi-PDF Support
-* Better Authentication
-* Speech-to-Text Queries
+* Real Authentication
+* Speech-to-Text Query
+* Dark Mode
 
 ---
 
 # Author
 
 **Suryanandan Kumar**
+
+GitHub:
+https://github.com/Suryanandankumar2003
